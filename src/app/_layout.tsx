@@ -1,4 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
+import { FavoritesProvider } from "@/contexts/favorites-context";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Tabs as WebTabs } from "expo-router/tabs";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
@@ -7,7 +8,9 @@ import { Platform, useWindowDimensions } from "react-native";
 export default function Layout() {
   return (
     <ThemeProvider>
-      <TabsLayout />
+      <FavoritesProvider>
+        <TabsLayout />
+      </FavoritesProvider>
     </ThemeProvider>
   );
 }
@@ -43,15 +46,22 @@ function WebTabsLayout() {
       <WebTabs.Screen
         name="index"
         options={{
-          title: "Home",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
+          title: "Pokédex",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="catching-pokemon" />,
         }}
       />
       <WebTabs.Screen
-        name="info"
+        name="favorites"
         options={{
-          title: "Info",
-          tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+          title: "Favorites",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="favorite" />,
+        }}
+      />
+      <WebTabs.Screen
+        name="search"
+        options={{
+          title: "Search",
+          tabBarIcon: (props) => <MaterialIcons {...props} name="search" />,
         }}
       />
     </WebTabs>
@@ -62,23 +72,34 @@ function NativeTabsLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Pokédex</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: { default: "house", selected: "house.fill" } },
+            ios: { sf: { default: "list.bullet.circle", selected: "list.bullet.circle.fill" } },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="home" />,
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="catching-pokemon" />,
             },
           })}
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="info">
-        <NativeTabs.Trigger.Label>Info</NativeTabs.Trigger.Label>
+      <NativeTabs.Trigger name="favorites">
+        <NativeTabs.Trigger.Label>Favorites</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           {...Platform.select({
-            ios: { sf: "cursorarrow.rays" },
+            ios: { sf: { default: "heart", selected: "heart.fill" } },
             default: {
-              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="info" />,
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="favorite" />,
+            },
+          })}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="search">
+        <NativeTabs.Trigger.Label>Search</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          {...Platform.select({
+            ios: { sf: "magnifyingglass" },
+            default: {
+              src: <NativeTabs.Trigger.VectorIcon family={MaterialIcons} name="search" />,
             },
           })}
         />
